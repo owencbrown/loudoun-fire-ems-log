@@ -60,22 +60,38 @@ footer a { color:#344054; }
 <body>
 <header>
   <h1>Loudoun County Fire &amp; EMS — Daily Call Log</h1>
-  <div class="sub">Friday, December 18, 2026 · Updated 12:32:36 AM EST · All times Eastern (EST)</div>
+  <div class="sub">Friday, December 18, 2026 · Updated 12:39:15 AM EST · All times Eastern (EST)</div>
 </header>
 <div class="wrap">
   <div class="stats">
-    <div class="stat"><b>0</b>calls / incidents</div>
-    <div class="stat"><b>0</b>active</div>
+    <div class="stat"><b>1</b>calls / incidents</div>
+    <div class="stat"><b>1</b>active</div>
     <div class="stat"><b>0</b>updated</div>
     <div class="stat"><b>0</b>completed</div>
-    <div class="stat"><b>2</b>transmissions (2 transcribed)</div>
+    <div class="stat"><b>8</b>transmissions (8 transcribed)</div>
   </div>
   <div class="controls">
     <span>Order:</span><button id="ord-asc" class="on" onclick="setOrder('asc')">Oldest first</button><button id="ord-desc" onclick="setOrder('desc')">Newest first</button>
     <span style="margin-left:10px">Time format:</span><button id="fmt-12" class="on" onclick="setFmt(false)">12-hour</button><button id="fmt-24" onclick="setFmt(true)">24-hour</button>
     <button onclick="toggleAll()">Expand/collapse transcripts</button>
   </div>
-  <main id="list"><p>No Fire/EMS transmissions logged yet for this day.</p></main>
+  <main id="list">
+<article class="inc active" id="2026-12-18-001">
+  <div class="head">
+    <span class="num">#1</span>
+    <span class="time" data-epoch="1797572117" data-epoch-end="1797572292">12:35 AM EST</span>
+    <span class="badge active">Active – breathing difficulty, dispatched</span>
+  </div>
+  <div class="type">Breathing difficulty · Box 624-16</div>
+  <dl>
+    <dt>Location</dt><dd>Audubon Square / Autobahn Square</dd>
+    <dt>Units</dt><dd>Engine 624, Ambulance 635</dd>
+    <dt>Talkgroups</dt><dd>2872 LCFR 6A Dispatch<br>2952 LCFR Automatic Voice Dispatch<br>2873 LCFR 6B Response</dd>
+    <dt>Last heard</dt><dd><span class="tt" data-epoch="1797572292">12:38 AM EST</span> · 6 transmissions</dd>
+  </dl>
+  <div class="timeline"><div class="tl-title">Chronological summary</div><ol class="tl"><li><span class="tl-time" data-epoch="1797572128">12:35 AM EST</span><span class="tl-label">Dispatched</span>Dispatched for ALS emergency at Audubon Square / Autobahn Square (box 624-16). Units: Engine 624, Ambulance 635.</li><li><span class="tl-time" data-epoch="1797572272">12:37 AM EST</span><span class="tl-label">Patient</span>Advanced AIM on 635, paramedic AIM 624, 6-parabar, 624, 16, trouble breathing, ask for files, orchards, tears. 44984, Autobahn Square, unit 150, cross-remade for various tears.</li><li><span class="tl-time" data-epoch="1797572287">12:38 AM EST</span><span class="tl-label">Patient</span>Patient reported as 93-year-old female.</li></ol></div>
+  <details><summary>Transcripts (6)</summary><ol class="trs"><li><span class="tt" data-epoch="1797572117">12:35:17 AM EST</span> <span class="tg">LCFR 6A Dispatch</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2872/loudounal1-2872-1797572117.m4a" target="_blank" rel="noopener">audio</a><div class="tx">F***! F***!</div></li><li><span class="tt" data-epoch="1797572128">12:35:28 AM EST</span> <span class="tg">LCFR Automatic Voice Dispatch</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2952/loudounal1-2952-1797572128.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Para-Nutic Engine 624, Advanced Ambulance 635, Channel 6 Bravo, Fox 62416, ALS Emergency 44984, Audubon Square, Apartment 150, Cross Street 21100, Maple Branch Paris, and 21100, Maple Branch Paris.</div></li><li><span class="tt" data-epoch="1797572148">12:35:48 AM EST</span> <span class="tg">LCFR 6A Dispatch</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2872/loudounal1-2872-1797572148.m4a" target="_blank" rel="noopener">audio</a><div class="tx">(no speech detected)</div></li><li><span class="tt" data-epoch="1797572272">12:37:52 AM EST</span> <span class="tg">LCFR 6B Response</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2873/loudounal1-2873-1797572272.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Advanced AIM on 635, paramedic AIM 624, 6-parabar, 624, 16, trouble breathing, ask for files, orchards, tears. 44984, Autobahn Square, unit 150, cross-remade for various tears.</div></li><li><span class="tt" data-epoch="1797572287">12:38:07 AM EST</span> <span class="tg">LCFR 6B Response</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2873/loudounal1-2873-1797572287.m4a" target="_blank" rel="noopener">audio</a><div class="tx">93 year old female, low two-</div></li><li><span class="tt" data-epoch="1797572292">12:38:12 AM EST</span> <span class="tg">LCFR 6B Response</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2873/loudounal1-2873-1797572292.m4a" target="_blank" rel="noopener">audio</a><div class="tx">(no speech detected)</div></li></ol></details>
+</article></main>
   <footer>
     Source: <a href="https://openmhz.com/system/loudounal1" target="_blank" rel="noopener">OpenMHz — Loudoun County (loudounal1)</a>.
     Radio audio and call data courtesy of OpenMHz (https://openmhz.com). OpenMHz is a free, community-supported service. Thank you to the OpenMHz volunteers who host and maintain these feeds.<br>
