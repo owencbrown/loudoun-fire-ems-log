@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Loudoun Fire">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1f2a44">
+<meta http-equiv="refresh" content="600">
+<title>Loudoun County Fire &amp; EMS Log — Monday, December 21, 2026</title>
+<style>
+:root { --bg:#f6f7f9; --card:#fff; --ink:#1d2433; --muted:#667085; --line:#e4e7ec; --active:#b42318; --update:#b54708; --done:#067647; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+header { background:#1f2a44; color:#fff; padding:18px 20px; }
+header h1 { margin:0 0 4px; font-size:22px; }
+header .sub { color:#cbd5e1; font-size:14px; }
+.wrap { max-width:980px; margin:0 auto; padding:16px; }
+.stats { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0; }
+.stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 14px; min-width:110px; }
+.stat b { display:block; font-size:20px; }
+.controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+button { border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 10px; cursor:pointer; font-size:13px; }
+button.on { background:#1f2a44; color:#fff; }
+.inc { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--muted); border-radius:10px; padding:12px 14px; margin:10px 0; }
+.inc.active { border-left-color:var(--active); } .inc.update { border-left-color:var(--update); } .inc.completed { border-left-color:var(--done); }
+.inc { padding:0; overflow:hidden; border-left-width:1px; }
+.head { display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:8px 14px; color:#fff; background:var(--muted); }
+.inc.active .head { background:var(--active); } .inc.update .head { background:var(--update); } .inc.completed .head { background:var(--done); }
+.head .num { color:#fff; opacity:.85; }
+.head .badge { background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.45); }
+.inc > :not(.head) { margin-left:14px; margin-right:14px; }
+.inc > details { margin-bottom:12px; }
+html, body { max-width:100%; overflow-x:hidden; }
+dd, .type, .tx, .badge, .timeline li, footer { overflow-wrap:anywhere; word-break:break-word; }
+.badge { white-space:normal; }
+.num { color:var(--muted); font-weight:600; }
+.time { font-weight:700; font-variant-numeric: tabular-nums; }
+.badge { font-size:13px; padding:2px 9px; border-radius:999px; color:#fff; }
+.badge.active { background:var(--active); } .badge.update { background:var(--update); } .badge.completed { background:var(--done); }
+.type { margin:6px 0 4px; font-size:16px; font-weight:600; }
+dl { display:grid; grid-template-columns:100px 1fr; gap:2px 10px; margin:6px 0; }
+dt { color:var(--muted); } dd { margin:0; }
+details { margin-top:6px; } summary { cursor:pointer; color:#344054; font-size:14px; }
+ol.trs { padding-left:20px; } ol.trs li { margin:6px 0; }
+.timeline { margin:8px 0 4px; padding:8px 12px; background:#f8fafc; border:1px solid var(--line); border-radius:8px; }
+.tl-title { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-bottom:4px; }
+ol.tl { margin:0; padding-left:20px; } ol.tl li { margin:3px 0; }
+.tl-time { font-variant-numeric: tabular-nums; font-weight:600; margin-right:6px; white-space:nowrap; }
+.tl-label { display:inline-block; font-size:11px; color:#344054; background:#e4e7ec; border-radius:6px; padding:0 6px; margin-right:6px; }
+.tg { color:var(--muted); font-size:13px; } .au { font-size:12px; margin-left:6px; }
+.tx { white-space:pre-wrap; }
+footer { color:var(--muted); font-size:13px; padding:18px 4px 30px; }
+footer a { color:#344054; }
+@media (max-width:560px) { dl { grid-template-columns:84px 1fr; } header h1 { font-size:19px; } .wrap { padding:10px; } .controls button { font-size:14px; padding:7px 10px; } .tl-time { white-space:normal; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Loudoun County Fire &amp; EMS — Daily Call Log</h1>
+  <div class="sub">Monday, December 21, 2026 · Updated 12:01:09 AM EST · All times Eastern (EST)</div>
+</header>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>0</b>calls / incidents</div>
+    <div class="stat"><b>0</b>active</div>
+    <div class="stat"><b>0</b>updated</div>
+    <div class="stat"><b>0</b>completed</div>
+    <div class="stat"><b>0</b>transmissions (0 transcribed)</div>
+  </div>
+  <div class="controls">
+    <span>Order:</span><button id="ord-asc" class="on" onclick="setOrder('asc')">Oldest first</button><button id="ord-desc" onclick="setOrder('desc')">Newest first</button>
+    <span style="margin-left:10px">Time format:</span><button id="fmt-12" class="on" onclick="setFmt(false)">12-hour</button><button id="fmt-24" onclick="setFmt(true)">24-hour</button>
+    <button onclick="toggleAll()">Expand/collapse transcripts</button>
+  </div>
+  <main id="list"><p>No Fire/EMS transmissions logged yet for this day.</p></main>
+  <footer>
+    Source: <a href="https://openmhz.com/system/loudounal1" target="_blank" rel="noopener">OpenMHz — Loudoun County (loudounal1)</a>.
+    Radio audio and call data courtesy of OpenMHz (https://openmhz.com). OpenMHz is a free, community-supported service. Thank you to the OpenMHz volunteers who host and maintain these feeds.<br>
+    Transcripts are automated speech-to-text of public-safety radio and may contain errors. Status summaries are inferred automatically. Not for emergency use — call 911 for emergencies.
+  </footer>
+</div>
+<script>
+function fmtTime(ep, h24, secs) {
+  const o = { timeZone: "America/New_York", hour: "numeric", minute: "2-digit", hour12: !h24 };
+  if (secs) o.second = "2-digit";
+  if (h24) o.hourCycle = "h23";
+  return new Intl.DateTimeFormat("en-US", o).format(new Date(ep * 1000)) + " ET";
+}
+let h24 = false;
+function setFmt(v) {
+  h24 = v;
+  document.querySelectorAll("[data-epoch]").forEach(el => {
+    el.textContent = fmtTime(parseFloat(el.dataset.epoch), h24, el.classList.contains("tt"));
+  });
+  document.getElementById("fmt-12").classList.toggle("on", !v);
+  document.getElementById("fmt-24").classList.toggle("on", v);
+}
+function setOrder(o) {
+  const list = document.getElementById("list");
+  const items = Array.from(list.querySelectorAll(".inc"));
+  items.sort((a, b) => {
+    const ta = parseFloat(a.querySelector(".time").dataset.epoch), tb = parseFloat(b.querySelector(".time").dataset.epoch);
+    return o === "asc" ? ta - tb : tb - ta;
+  });
+  items.forEach(i => list.appendChild(i));
+  document.getElementById("ord-asc").classList.toggle("on", o === "asc");
+  document.getElementById("ord-desc").classList.toggle("on", o === "desc");
+}
+function toggleAll() {
+  const ds = Array.from(document.querySelectorAll("details"));
+  const open = ds.some(d => !d.open);
+  ds.forEach(d => d.open = open);
+}
+</script>
+</body>
+</html>
