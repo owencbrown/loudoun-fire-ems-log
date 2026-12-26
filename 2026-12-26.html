@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Loudoun Fire">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1f2a44">
+<meta http-equiv="refresh" content="600">
+<title>Loudoun County Fire &amp; EMS Log — Saturday, December 26, 2026</title>
+<style>
+:root { --bg:#f6f7f9; --card:#fff; --ink:#1d2433; --muted:#667085; --line:#e4e7ec; --active:#b42318; --update:#b54708; --done:#067647; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+header { background:#1f2a44; color:#fff; padding:18px 20px; }
+header h1 { margin:0 0 4px; font-size:22px; }
+header .sub { color:#cbd5e1; font-size:14px; }
+.wrap { max-width:980px; margin:0 auto; padding:16px; }
+.stats { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0; }
+.stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 14px; min-width:110px; }
+.stat b { display:block; font-size:20px; }
+.controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+button { border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 10px; cursor:pointer; font-size:13px; }
+button.on { background:#1f2a44; color:#fff; }
+.inc { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--muted); border-radius:10px; padding:12px 14px; margin:10px 0; }
+.inc.active { border-left-color:var(--active); } .inc.update { border-left-color:var(--update); } .inc.completed { border-left-color:var(--done); }
+.inc { padding:0; overflow:hidden; border-left-width:1px; }
+.head { display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:8px 14px; color:#fff; background:var(--muted); }
+.inc.active .head { background:var(--active); } .inc.update .head { background:var(--update); } .inc.completed .head { background:var(--done); }
+.head .num { color:#fff; opacity:.85; }
+.head .badge { background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.45); }
+.inc > :not(.head) { margin-left:14px; margin-right:14px; }
+.inc > details { margin-bottom:12px; }
+html, body { max-width:100%; overflow-x:hidden; }
+dd, .type, .tx, .badge, .timeline li, footer { overflow-wrap:anywhere; word-break:break-word; }
+.badge { white-space:normal; }
+.num { color:var(--muted); font-weight:600; }
+.time { font-weight:700; font-variant-numeric: tabular-nums; }
+.badge { font-size:13px; padding:2px 9px; border-radius:999px; color:#fff; }
+.badge.active { background:var(--active); } .badge.update { background:var(--update); } .badge.completed { background:var(--done); }
+.type { margin:6px 0 4px; font-size:16px; font-weight:600; }
+dl { display:grid; grid-template-columns:100px 1fr; gap:2px 10px; margin:6px 0; }
+dt { color:var(--muted); } dd { margin:0; }
+details { margin-top:6px; } summary { cursor:pointer; color:#344054; font-size:14px; }
+ol.trs { padding-left:20px; } ol.trs li { margin:6px 0; }
+.timeline { margin:8px 0 4px; padding:8px 12px; background:#f8fafc; border:1px solid var(--line); border-radius:8px; }
+.tl-title { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-bottom:4px; }
+ol.tl { margin:0; padding-left:20px; } ol.tl li { margin:3px 0; }
+.tl-time { font-variant-numeric: tabular-nums; font-weight:600; margin-right:6px; white-space:nowrap; }
+.tl-label { display:inline-block; font-size:11px; color:#344054; background:#e4e7ec; border-radius:6px; padding:0 6px; margin-right:6px; }
+.tg { color:var(--muted); font-size:13px; } .au { font-size:12px; margin-left:6px; }
+.tx { white-space:pre-wrap; }
+footer { color:var(--muted); font-size:13px; padding:18px 4px 30px; }
+footer a { color:#344054; }
+@media (max-width:560px) { dl { grid-template-columns:84px 1fr; } header h1 { font-size:19px; } .wrap { padding:10px; } .controls button { font-size:14px; padding:7px 10px; } .tl-time { white-space:normal; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Loudoun County Fire &amp; EMS — Daily Call Log</h1>
+  <div class="sub">Saturday, December 26, 2026 · Updated 12:15:51 AM EST · All times Eastern (EST)</div>
+</header>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>5</b>calls / incidents</div>
+    <div class="stat"><b>2</b>active</div>
+    <div class="stat"><b>3</b>updated</div>
+    <div class="stat"><b>0</b>completed</div>
+    <div class="stat"><b>32</b>transmissions (32 transcribed)</div>
+  </div>
+  <div class="controls">
+    <span>Order:</span><button id="ord-asc" class="on" onclick="setOrder('asc')">Oldest first</button><button id="ord-desc" onclick="setOrder('desc')">Newest first</button>
+    <span style="margin-left:10px">Time format:</span><button id="fmt-12" class="on" onclick="setFmt(false)">12-hour</button><button id="fmt-24" onclick="setFmt(true)">24-hour</button>
+    <button onclick="toggleAll()">Expand/collapse transcripts</button>
+  </div>
+  <main id="list">
+<article class="inc active" id="2026-12-26-001">
+  <div class="head">
+    <span class="num">#1</span>
+    <span class="time" data-epoch="1798261247" data-epoch-end="1798261402">12:00 AM EST</span>
+    <span class="badge active">Active – elevator rescue, units responding</span>
+  </div>
+  <div class="type">Elevator rescue · Box 303-04</div>
+  <dl>
+    <dt>Location</dt><dd>Lockridge Road / Moran Road / 22505 Lockwood Road</dd>
+    <dt>Units</dt><dd>Engine 303, Rescue 635</dd>
+    <dt>Talkgroups</dt><dd>2872 LCFR 6A Dispatch<br>2952 LCFR Automatic Voice Dispatch<br>2873 LCFR 6B Response</dd>
+    <dt>Last heard</dt><dd><span class="tt" data-epoch="1798261402">12:03 AM EST</span> · 5 transmissions</dd>
+  </dl>
+  <div class="timeline"><div class="tl-title">Chronological summary</div><ol class="tl"><li><span class="tl-time" data-epoch="1798261247">12:00 AM EST</span><span class="tl-label">Dispatched</span>Dispatched for elevator rescue at Lockridge Road / Moran Road / 22505 Lockwood Road (box 303-04). Units: Engine 303, Rescue 635.</li></ol></div>
+  <details><summary>Transcripts (5)</summary><ol class="trs"><li><span class="tt" data-epoch="1798261247">12:00:47 AM EST</span> <span class="tg">LCFR 6A Dispatch</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2872/loudounal1-2872-1798261247.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Engine 303 Rescue 635, 6 Bravo, Box 30304, Elevator Rescue. Metro Loudon Gateway Station. Engine 303 Rescue 635, 6 Bravo, Box 30304, Elevator Rescue. Metro Loudon Gateway Station. 22505, Lockridge Road, Crosshope, Moran Road.</div></li><li><span class="tt" data-epoch="1798261255">12:00:55 AM EST</span> <span class="tg">LCFR Automatic Voice Dispatch</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2952/loudounal1-2952-1798261255.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Engine 303, rescue 635. Channel 6 Bravo, Fox 30304, elevator emergency 22505. Lockridge Road, Cross Street, 44600. More En-ROAD.</div></li><li><span class="tt" data-epoch="1798261281">12:01:21 AM EST</span> <span class="tg">LCFR 6A Dispatch</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2872/loudounal1-2872-1798261281.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Start of the party caller, 001.</div></li><li><span class="tt" data-epoch="1798261376">12:02:56 AM EST</span> <span class="tg">LCFR 6B Response</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2873/loudounal1-2873-1798261376.m4a" target="_blank" rel="noopener">audio</a><div class="tx">(no speech detected)</div></li><li><span class="tt" data-epoch="1798261402">12:03:22 AM EST</span> <span class="tg">LCFR 6B Response</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2873/loudounal1-2873-1798261402.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Engine 303 Rescue 635, responding on 6 Bravo, BOC 30304 for an elevator rescue. Metro, Loudon Gateway Station 22505 Lockwood Road, Cross Street, Moran Road. One person stuck on the elevator between the street and the platform. Someone will meet responders to direct to to the elevator. 003.</div></li></ol></details>
+</article>
+<article class="inc update" id="2026-12-26-002">
+  <div class="head">
+    <span class="num">#2</span>
+    <span class="time" data-epoch="1798261278" data-epoch-end="1798261339">12:01 AM EST</span>
+    <span class="badge update">Update – under control</span>
+  </div>
+  <div class="type">Fire/EMS activity</div>
+  <dl>
+    <dt>Location</dt><dd>—</dd>
+    <dt>Units</dt><dd>—</dd>
+    <dt>Talkgroups</dt><dd>2874 LCFR 6C Command 10</dd>
+    <dt>Last heard</dt><dd><span class="tt" data-epoch="1798261339">12:02 AM EST</span> · 5 transmissions</dd>
+  </dl>
+  <div class="timeline"><div class="tl-title">Chronological summary</div><p class="muted">No substantive radio updates beyond the dispatch details.</p></div>
+  <details><summary>Transcripts (5)</summary><ol class="trs"><li><span class="tt" data-epoch="1798261278">12:01:18 AM EST</span> <span class="tg">LCFR 6C Command 10</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2874/loudounal1-2874-1798261278.m4a" target="_blank" rel="noopener">audio</a><div class="tx">You can release a tanker task force.</div></li><li><span class="tt" data-epoch="1798261288">12:01:28 AM EST</span> <span class="tg">LCFR 6C Command 10</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2874/loudounal1-2874-1798261288.m4a" target="_blank" rel="noopener">audio</a><div class="tx">I&#x27;m not an instructor or a leaf and tank near a task force. Also be advised, you&#x27;re one hour, 10 minutes into the incident.</div></li><li><span class="tt" data-epoch="1798261307">12:01:47 AM EST</span> <span class="tg">LCFR 6C Command 10</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2874/loudounal1-2874-1798261307.m4a" target="_blank" rel="noopener">audio</a><div class="tx">The direct fire is out. Soar can access underneath of the roof. Clear out the remaining hot spots.</div></li><li><span class="tt" data-epoch="1798261331">12:02:11 AM EST</span> <span class="tg">LCFR 6C Command 10</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2874/loudounal1-2874-1798261331.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Additionally, can you drop time respect for 30 minutes, please?</div></li><li><span class="tt" data-epoch="1798261339">12:02:19 AM EST</span> <span class="tg">LCFR 6C Command 10</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2874/loudounal1-2874-1798261339.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Well, I was wrecking all our traffic. Tom, we&#x27;re back. Thirty minutes. Triple zero two.</div></li></ol></details>
+</article>
+<article class="inc active" id="2026-12-26-003">
+  <div class="head">
+    <span class="num">#3</span>
+    <span class="time" data-epoch="1798261510" data-epoch-end="1798261704">12:05 AM EST</span>
+    <span class="badge active">Active – ems emergency, units responding</span>
+  </div>
+  <div class="type">EMS emergency · Box 620-14</div>
+  <dl>
+    <dt>Location</dt><dd>Inferno Terrace Southeast / Venetina Terrace Southeast / Avocado Terrace Southeast</dd>
+    <dt>Units</dt><dd>Rescue 620, Medic 613</dd>
+    <dt>Talkgroups</dt><dd>2872 LCFR 6A Dispatch<br>2952 LCFR Automatic Voice Dispatch<br>2873 LCFR 6B Response</dd>
+    <dt>Last heard</dt><dd><span class="tt" data-epoch="1798261704">12:08 AM EST</span> · 5 transmissions</dd>
+  </dl>
+  <div class="timeline"><div class="tl-title">Chronological summary</div><ol class="tl"><li><span class="tl-time" data-epoch="1798261514">12:05 AM EST</span><span class="tl-label">Dispatched</span>Dispatched for ALS emergency at Inferno Terrace Southeast / Venetina Terrace Southeast / Avocado Terrace Southeast (box 620-14). Units: Rescue 620, Medic 613.</li><li><span class="tl-time" data-epoch="1798261541">12:05 AM EST</span><span class="tl-label">Patient</span>6 months old male.</li></ol></div>
+  <details><summary>Transcripts (5)</summary><ol class="trs"><li><span class="tt" data-epoch="1798261510">12:05:10 AM EST</span> <span class="tg">LCFR 6A Dispatch</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2872/loudounal1-2872-1798261510.m4a" target="_blank" rel="noopener">audio</a><div class="tx">F***! F***!</div></li><li><span class="tt" data-epoch="1798261514">12:05:14 AM EST</span> <span class="tg">LCFR 6A Dispatch</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2872/loudounal1-2872-1798261514.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Matic 613 Delta Rescue 620 Response 6R614 Illness 1005 Infront of Terrace SE Matic 613 Delta Rescue 620 Response 6R614 Sixperson 1005 Infront of Terrace SE Cross Street In Many feed Terrace SE</div></li><li><span class="tt" data-epoch="1798261518">12:05:18 AM EST</span> <span class="tg">LCFR Automatic Voice Dispatch</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2952/loudounal1-2952-1798261518.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Medic 613 Delta, Rescue 620, Channel 6 Bravo, Fox, 6 2014, ALS Emergency, 1005, Inferno Terrace Southeast, Cross Street, 1000, Venetina Terrace Southeast, and 1900, Avocado Terrace Southeast.</div></li><li><span class="tt" data-epoch="1798261541">12:05:41 AM EST</span> <span class="tg">LCFR 6A Dispatch</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2872/loudounal1-2872-1798261541.m4a" target="_blank" rel="noopener">audio</a><div class="tx">6 months old male, 005</div></li><li><span class="tt" data-epoch="1798261704">12:08:24 AM EST</span> <span class="tg">LCFR 6B Response</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2873/loudounal1-2873-1798261704.m4a" target="_blank" rel="noopener">audio</a><div class="tx">BEDEC 613, Delta Rescue 620, responding on 6th Bravo, about 6th 2014 for a sick person. 1005, Inferno, Terra, Southeast. Crossroads, Crossroads, Benafina, Terrace, Southeast, Avocado, Terrace, Southeast, 6-month-old, had a fever, not responding normally, altered level, triple zero eight.</div></li></ol></details>
+</article>
+<article class="inc update" id="2026-12-26-004">
+  <div class="head">
+    <span class="num">#4</span>
+    <span class="time" data-epoch="1798261574" data-epoch-end="1798262138">12:06 AM EST</span>
+    <span class="badge update">Update – under control</span>
+  </div>
+  <div class="type">Fire/EMS activity</div>
+  <dl>
+    <dt>Location</dt><dd>—</dd>
+    <dt>Units</dt><dd>Truck 905, Engine 604, Truck 602</dd>
+    <dt>Talkgroups</dt><dd>2875 LCFR 6D Tac 11</dd>
+    <dt>Last heard</dt><dd><span class="tt" data-epoch="1798262138">12:15 AM EST</span> · 11 transmissions</dd>
+  </dl>
+  <div class="timeline"><div class="tl-title">Chronological summary</div><ol class="tl"><li><span class="tl-time" data-epoch="1798261574">12:06 AM EST</span><span class="tl-label">Channel activity</span>Fire/EMS activity.</li><li><span class="tl-time" data-epoch="1798261574">12:06 AM EST</span><span class="tl-label">Conditions</span>Anything 12-9 No, extension to the first floor. Do you have light smoke? It appears coming from the basement still, from the Charlie side, violent and sterile on the Charlie side. But no fire, no extension.</li><li><span class="tl-time" data-epoch="1798261601">12:06 AM EST</span><span class="tl-label">Conditions</span>Fire down 4-1, light smoke coming from the basement up to the first floor. We have you go ahead and go to the basement with truck 905 and just confirm all the fires out in the basement. Direct, go to truck 905 to the basement. Check for extension to the basement.</li><li><span class="tl-time" data-epoch="1798261895">12:11 AM EST</span><span class="tl-label">Update</span>Command F-1 616, power is not secured.</li><li><span class="tl-time" data-epoch="1798261966">12:12 AM EST</span><span class="tl-label">Action</span>We got that fire extinguisher.</li><li><span class="tl-time" data-epoch="1798261972">12:12 AM EST</span><span class="tl-label">Patient</span>That overall will be set section of number two. I&#x27;m coming out along with engine. We&#x27;ve extinguished visible fire floor two.</li></ol></div>
+  <details><summary>Transcripts (11)</summary><ol class="trs"><li><span class="tt" data-epoch="1798261574">12:06:14 AM EST</span> <span class="tg">LCFR 6D Tac 11</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2875/loudounal1-2875-1798261574.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Do you have information 6-12? Anything 12-9 No, extension to the first floor. Do you have light smoke? It appears coming from the basement still, from the Charlie side, violent and sterile on the Charlie side. But no fire, no extension.</div></li><li><span class="tt" data-epoch="1798261601">12:06:41 AM EST</span> <span class="tg">LCFR 6D Tac 11</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2875/loudounal1-2875-1798261601.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Fire down 4-1, light smoke coming from the basement up to the first floor. We have you go ahead and go to the basement with truck 905 and just confirm all the fires out in the basement. Direct, go to truck 905 to the basement. Check for extension to the basement.</div></li><li><span class="tt" data-epoch="1798261632">12:07:12 AM EST</span> <span class="tg">LCFR 6D Tac 11</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2875/loudounal1-2875-1798261632.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Truck 905 is direct, I&#x27;m out. 905 is direct.</div></li><li><span class="tt" data-epoch="1798261895">12:11:35 AM EST</span> <span class="tg">LCFR 6D Tac 11</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2875/loudounal1-2875-1798261895.m4a" target="_blank" rel="noopener">audio</a><div class="tx">command F-1 616, power is not secured</div></li><li><span class="tt" data-epoch="1798261902">12:11:42 AM EST</span> <span class="tg">LCFR 6D Tac 11</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2875/loudounal1-2875-1798261902.m4a" target="_blank" rel="noopener">audio</a><div class="tx">I&#x27;m glad I fired you, Mr. Cairn.</div></li><li><span class="tt" data-epoch="1798261958">12:12:38 AM EST</span> <span class="tg">LCFR 6D Tac 11</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2875/loudounal1-2875-1798261958.m4a" target="_blank" rel="noopener">audio</a><div class="tx">I&#x27;m very afraid of what you&#x27;re doing here. Go ahead.</div></li><li><span class="tt" data-epoch="1798261966">12:12:46 AM EST</span> <span class="tg">LCFR 6D Tac 11</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2875/loudounal1-2875-1798261966.m4a" target="_blank" rel="noopener">audio</a><div class="tx">We got that fire extinguisher.</div></li><li><span class="tt" data-epoch="1798261972">12:12:52 AM EST</span> <span class="tg">LCFR 6D Tac 11</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2875/loudounal1-2875-1798261972.m4a" target="_blank" rel="noopener">audio</a><div class="tx">That overall will be set section of number two. I&#x27;m coming out along with engine 604. Sounds right. We&#x27;ve extinguished visible fire floor two. We are exiting the structure.</div></li><li><span class="tt" data-epoch="1798262093">12:14:53 AM EST</span> <span class="tg">LCFR 6D Tac 11</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2875/loudounal1-2875-1798262093.m4a" target="_blank" rel="noopener">audio</a><div class="tx">The basement is clear, no,specula. We just have steam coming from the stone and the logs in the basement.</div></li><li><span class="tt" data-epoch="1798262117">12:15:17 AM EST</span> <span class="tg">LCFR 6D Tac 11</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2875/loudounal1-2875-1798262117.m4a" target="_blank" rel="noopener">audio</a><div class="tx">I&#x27;m sorry, no attention, fire out of the base here. All right. Now you think your one&#x27;s going to be division Charlie. Truck 602, truck 905, meeting report to division Charlie.</div></li><li><span class="tt" data-epoch="1798262138">12:15:38 AM EST</span> <span class="tg">LCFR 6D Tac 11</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2875/loudounal1-2875-1798262138.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Talk to Victor, he&#x27;s okay.</div></li></ol></details>
+</article>
+<article class="inc update" id="2026-12-26-005">
+  <div class="head">
+    <span class="num">#5</span>
+    <span class="time" data-epoch="1798261770" data-epoch-end="1798262120">12:09 AM EST</span>
+    <span class="badge update">Update – ems call, ongoing</span>
+  </div>
+  <div class="type">EMS call</div>
+  <dl>
+    <dt>Location</dt><dd>—</dd>
+    <dt>Units</dt><dd>—</dd>
+    <dt>Talkgroups</dt><dd>2873 LCFR 6B Response<br>2872 LCFR 6A Dispatch</dd>
+    <dt>Last heard</dt><dd><span class="tt" data-epoch="1798262120">12:15 AM EST</span> · 5 transmissions</dd>
+  </dl>
+  <div class="timeline"><div class="tl-title">Chronological summary</div><ol class="tl"><li><span class="tl-time" data-epoch="1798261791">12:09 AM EST</span><span class="tl-label">Dispatched</span>Dispatched for ems call.</li></ol></div>
+  <details><summary>Transcripts (5)</summary><ol class="trs"><li><span class="tt" data-epoch="1798261770">12:09:30 AM EST</span> <span class="tg">LCFR 6B Response</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2873/loudounal1-2873-1798261770.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Especially 620 from the other 613&#x27;s out there. You guys are on service.</div></li><li><span class="tt" data-epoch="1798261777">12:09:37 AM EST</span> <span class="tg">LCFR 6B Response</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2873/loudounal1-2873-1798261777.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Thank you.</div></li><li><span class="tt" data-epoch="1798261791">12:09:51 AM EST</span> <span class="tg">LCFR 6A Dispatch</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2872/loudounal1-2872-1798261791.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Wow, I&#x27;m going to take 9.20</div></li><li><span class="tt" data-epoch="1798261797">12:09:57 AM EST</span> <span class="tg">LCFR 6A Dispatch</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2872/loudounal1-2872-1798261797.m4a" target="_blank" rel="noopener">audio</a><div class="tx">We&#x27;re back in quarters at station 12. 2010.</div></li><li><span class="tt" data-epoch="1798262120">12:15:20 AM EST</span> <span class="tg">LCFR 6B Response</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2873/loudounal1-2873-1798262120.m4a" target="_blank" rel="noopener">audio</a><div class="tx">I&#x27;m from RSP 635. RSP 635, go ahead. One subject&#x27;s been removed and how the air fire&#x27;s been secured. No additional hazards. Go ahead. Okay, line&#x27;s during</div></li></ol></details>
+</article></main>
+  <footer>
+    Source: <a href="https://openmhz.com/system/loudounal1" target="_blank" rel="noopener">OpenMHz — Loudoun County (loudounal1)</a>.
+    Radio audio and call data courtesy of OpenMHz (https://openmhz.com). OpenMHz is a free, community-supported service. Thank you to the OpenMHz volunteers who host and maintain these feeds.<br>
+    Transcripts are automated speech-to-text of public-safety radio and may contain errors. Status summaries are inferred automatically. Not for emergency use — call 911 for emergencies.
+  </footer>
+</div>
+<script>
+function fmtTime(ep, h24, secs) {
+  const o = { timeZone: "America/New_York", hour: "numeric", minute: "2-digit", hour12: !h24 };
+  if (secs) o.second = "2-digit";
+  if (h24) o.hourCycle = "h23";
+  return new Intl.DateTimeFormat("en-US", o).format(new Date(ep * 1000)) + " ET";
+}
+let h24 = false;
+function setFmt(v) {
+  h24 = v;
+  document.querySelectorAll("[data-epoch]").forEach(el => {
+    el.textContent = fmtTime(parseFloat(el.dataset.epoch), h24, el.classList.contains("tt"));
+  });
+  document.getElementById("fmt-12").classList.toggle("on", !v);
+  document.getElementById("fmt-24").classList.toggle("on", v);
+}
+function setOrder(o) {
+  const list = document.getElementById("list");
+  const items = Array.from(list.querySelectorAll(".inc"));
+  items.sort((a, b) => {
+    const ta = parseFloat(a.querySelector(".time").dataset.epoch), tb = parseFloat(b.querySelector(".time").dataset.epoch);
+    return o === "asc" ? ta - tb : tb - ta;
+  });
+  items.forEach(i => list.appendChild(i));
+  document.getElementById("ord-asc").classList.toggle("on", o === "asc");
+  document.getElementById("ord-desc").classList.toggle("on", o === "desc");
+}
+function toggleAll() {
+  const ds = Array.from(document.querySelectorAll("details"));
+  const open = ds.some(d => !d.open);
+  ds.forEach(d => d.open = open);
+}
+</script>
+</body>
+</html>
