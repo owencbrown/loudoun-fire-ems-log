@@ -60,22 +60,38 @@ footer a { color:#344054; }
 <body>
 <header>
   <h1>Loudoun County Fire &amp; EMS — Daily Call Log</h1>
-  <div class="sub">Friday, January 1, 2027 · Updated 12:05:34 AM EST · All times Eastern (EST)</div>
+  <div class="sub">Friday, January 1, 2027 · Updated 12:14:04 AM EST · All times Eastern (EST)</div>
 </header>
 <div class="wrap">
   <div class="stats">
-    <div class="stat"><b>0</b>calls / incidents</div>
-    <div class="stat"><b>0</b>active</div>
+    <div class="stat"><b>1</b>calls / incidents</div>
+    <div class="stat"><b>1</b>active</div>
     <div class="stat"><b>0</b>updated</div>
     <div class="stat"><b>0</b>completed</div>
-    <div class="stat"><b>3</b>transmissions (3 transcribed)</div>
+    <div class="stat"><b>7</b>transmissions (7 transcribed)</div>
   </div>
   <div class="controls">
     <span>Order:</span><button id="ord-asc" class="on" onclick="setOrder('asc')">Oldest first</button><button id="ord-desc" onclick="setOrder('desc')">Newest first</button>
     <span style="margin-left:10px">Time format:</span><button id="fmt-12" class="on" onclick="setFmt(false)">12-hour</button><button id="fmt-24" onclick="setFmt(true)">24-hour</button>
     <button onclick="toggleAll()">Expand/collapse transcripts</button>
   </div>
-  <main id="list"><p>No Fire/EMS transmissions logged yet for this day.</p></main>
+  <main id="list">
+<article class="inc active" id="2027-01-01-001">
+  <div class="head">
+    <span class="num">#1</span>
+    <span class="time" data-epoch="1798780130" data-epoch-end="1798780156">12:08 AM EST</span>
+    <span class="badge active">Active – seizure, dispatched</span>
+  </div>
+  <div class="type">Seizure · Box 602-00</div>
+  <dl>
+    <dt>Location</dt><dd>Pickering Drive / Drawbridge Way / Quick quick drive — Purcellville</dd>
+    <dt>Units</dt><dd>Medic 617C, Ambulance 614C, Rescue Engine 602, Rescue Engine 6026B</dd>
+    <dt>Talkgroups</dt><dd>2952 LCFR Automatic Voice Dispatch<br>2872 LCFR 6A Dispatch</dd>
+    <dt>Last heard</dt><dd><span class="tt" data-epoch="1798780156">12:09 AM EST</span> · 4 transmissions</dd>
+  </dl>
+  <div class="timeline"><div class="tl-title">Chronological summary</div><ol class="tl"><li><span class="tl-time" data-epoch="1798780130">12:08 AM EST</span><span class="tl-label">Dispatched</span>Dispatched for ALS emergency, seizure at Pickering Drive / Drawbridge Way / Quick quick drive — Purcellville (box 602-00). Units: Medic 617C, Ambulance 614C, Rescue Engine 602, Rescue Engine 6026B.</li><li><span class="tl-time" data-epoch="1798780156">12:09 AM EST</span><span class="tl-label">Patient</span>Patient reported as 19-year-old female.</li></ol></div>
+  <details><summary>Transcripts (4)</summary><ol class="trs"><li><span class="tt" data-epoch="1798780130">12:08:50 AM EST</span> <span class="tg">LCFR Automatic Voice Dispatch</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2952/loudounal1-2952-1798780130.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Medic 617 Charlie, ambulance 614 Charlie, rescue engine 602, channel 6 Bravo, Fox 60200, ALS emergency 17209, 9, Pickering Drive, Cross Street, 37700, Drawbridge Way, and 37700, Drawbridge Way.</div></li><li><span class="tt" data-epoch="1798780134">12:08:54 AM EST</span> <span class="tg">LCFR 6A Dispatch</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2872/loudounal1-2872-1798780134.m4a" target="_blank" rel="noopener">audio</a><div class="tx">F***! F***!</div></li><li><span class="tt" data-epoch="1798780141">12:09:01 AM EST</span> <span class="tg">LCFR 6A Dispatch</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2872/loudounal1-2872-1798780141.m4a" target="_blank" rel="noopener">audio</a><div class="tx">Hey, we&#x27;re at 614, Charlie, medic 6, 617, q100, 602, 6 Bravo, box 602, 00 seizures, 17209, Quick quick drive.</div></li><li><span class="tt" data-epoch="1798780156">12:09:16 AM EST</span> <span class="tg">LCFR 6A Dispatch</span> <a class="au" href="https://media2.openmhz.com/media/loudounal1/2872/loudounal1-2872-1798780156.m4a" target="_blank" rel="noopener">audio</a><div class="tx">ambulance 614 Charlie medic 617 Charlie rescue engine 602 6 Bravo box 602 00 seizures 17209 Pickwick Drive cross-street draw breakaway 19 year old female 009</div></li></ol></details>
+</article></main>
   <footer>
     Source: <a href="https://openmhz.com/system/loudounal1" target="_blank" rel="noopener">OpenMHz — Loudoun County (loudounal1)</a>.
     Radio audio and call data courtesy of OpenMHz (https://openmhz.com). OpenMHz is a free, community-supported service. Thank you to the OpenMHz volunteers who host and maintain these feeds.<br>
